@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CsvReconciliation.Cli/CsvReconciliation.Cli.csproj" />
+  </Folder>
+  <Project Path="tests/tests.csproj" />
+</Solution>

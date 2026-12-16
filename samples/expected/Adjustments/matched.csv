@@ -1,0 +1,1 @@
+A.InvoiceId,A.Amount,A.Currency,B.InvoiceId,B.Amount,B.Currency

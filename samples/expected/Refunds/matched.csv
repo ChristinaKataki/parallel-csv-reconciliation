@@ -1,0 +1,2 @@
+A.InvoiceId,A.Amount,A.Currency,B.InvoiceId,B.Amount,B.Currency
+R1,1,EUR,R1,1,EUR

@@ -1,0 +1,4 @@
+A.InvoiceId,A.Amount,A.Currency,B.InvoiceId,B.Amount,B.Currency
+T1,1,EUR,T1,1,EUR
+T2,2,EUR,T2,2,EUR
+T3,3,EUR,T3,3,EUR
