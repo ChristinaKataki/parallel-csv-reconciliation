@@ -19,7 +19,7 @@ For a row-by-row comparison, open `Invoices/matched.csv` in the same folder.
 
 Each run creates a fresh `reconcile-*` folder. To choose a location, append `--output artifacts/demo` to the command. That folder must not already exist.
 
-[Try the complex and large samples](#more-data-to-try) · [Run the tests](#9-tests) · [Use your own files](#3-command-line)
+[Try the complex and large samples](#more-data-to-try) · [Compare worker counts](#compare-worker-counts) · [Run the tests](#9-tests) · [Use your own files](#3-command-line)
 
 **Contents**
 
@@ -124,6 +124,26 @@ dotnet run --project src/CsvReconciliation.Cli -c Release -- --folder-a samples/
 ```sh
 dotnet run --project src/CsvReconciliation.Cli -c Release -- --folder-a samples/large/FolderA --folder-b samples/large/FolderB --config samples/large/rule.json --threads 4 --chunk-size 500
 ```
+
+### Compare worker counts
+
+From the repository root, build once and time the same 120,000 records with different worker limits.
+The optional benchmark needs Python 3 and uses only its standard library. On Windows, use `py -3` if `python3` is unavailable.
+
+```sh
+dotnet build src/CsvReconciliation.Cli -c Release
+python3 scripts/benchmark.py --large --threads 1 2 4 8 --chunk-size 500 --repeats 3
+```
+
+The script runs one CLI process at a time and rotates the starting worker count each round.
+It checks the expected match and unmatched counts, the worker limit and all 15 CSV files against the first run.
+The table shows median elapsed time, speedup over one worker and input rows per second.
+A speedup of `2.00x` means the run took half as long. Timing includes CLI startup and report writing.
+Build time and result checks are excluded.
+
+Each run uses temporary storage. The script saves detailed timings to `artifacts/benchmark.json`.
+Use `--results path.json` to keep separate comparisons. Replace `--large` with `--rows 50000` to generate
+ten CSVs with 50,000 rows each. CPU availability, disk speed and other activity affect the results.
 
 ### Generate additional data
 
