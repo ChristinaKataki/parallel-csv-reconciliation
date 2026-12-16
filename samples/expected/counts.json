@@ -1,0 +1,49 @@
+{
+  "totalInA": 14,
+  "totalInB": 15,
+  "matched": 9,
+  "onlyInA": 5,
+  "onlyInB": 6,
+  "pairs": [
+    {
+      "file": "Adjustments.csv",
+      "totalInA": 0,
+      "totalInB": 2,
+      "matched": 0,
+      "onlyInA": 0,
+      "onlyInB": 2
+    },
+    {
+      "file": "Invoices.csv",
+      "totalInA": 5,
+      "totalInB": 4,
+      "matched": 3,
+      "onlyInA": 2,
+      "onlyInB": 1
+    },
+    {
+      "file": "Payments.csv",
+      "totalInA": 2,
+      "totalInB": 3,
+      "matched": 2,
+      "onlyInA": 0,
+      "onlyInB": 1
+    },
+    {
+      "file": "Refunds.csv",
+      "totalInA": 3,
+      "totalInB": 2,
+      "matched": 1,
+      "onlyInA": 2,
+      "onlyInB": 1
+    },
+    {
+      "file": "Transactions.csv",
+      "totalInA": 4,
+      "totalInB": 4,
+      "matched": 3,
+      "onlyInA": 1,
+      "onlyInB": 1
+    }
+  ]
+}

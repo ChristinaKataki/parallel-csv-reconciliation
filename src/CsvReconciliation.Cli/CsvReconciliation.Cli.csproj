@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../CsvReconciliation.Core/CsvReconciliation.Core.csproj" />
+    <ProjectReference Include="../CsvReconciliation.Infrastructure/CsvReconciliation.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

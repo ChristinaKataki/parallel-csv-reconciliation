@@ -1,0 +1,5 @@
+InvoiceId,Amount,Currency
+inv-002,201,EUR
+INV-001,100,EUR
+INV-004,400,EUR
+INV-003,305,EUR

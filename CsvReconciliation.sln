@@ -1,0 +1,42 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CsvReconciliation.Core", "src\CsvReconciliation.Core\CsvReconciliation.Core.csproj", "{A3F2161B-C5A6-5F52-BC86-7110601301B4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CsvReconciliation.Cli", "src\CsvReconciliation.Cli\CsvReconciliation.Cli.csproj", "{4D9F4D8E-A0C4-549F-83EB-CBB29C5C3A20}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CsvReconciliation.Infrastructure", "src\CsvReconciliation.Infrastructure\CsvReconciliation.Infrastructure.csproj", "{A13EC189-81FF-5560-A908-E70AE356BC53}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CsvReconciliation.IntegrationTests", "tests\CsvReconciliation.IntegrationTests\CsvReconciliation.IntegrationTests.csproj", "{CA78CF70-A967-59D3-9C48-7E5BC5A236E0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CsvReconciliation.UnitTests", "tests\CsvReconciliation.UnitTests\CsvReconciliation.UnitTests.csproj", "{6477EAB8-E958-5C7C-988E-E4187E7157FB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A3F2161B-C5A6-5F52-BC86-7110601301B4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A3F2161B-C5A6-5F52-BC86-7110601301B4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A3F2161B-C5A6-5F52-BC86-7110601301B4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A3F2161B-C5A6-5F52-BC86-7110601301B4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4D9F4D8E-A0C4-549F-83EB-CBB29C5C3A20}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4D9F4D8E-A0C4-549F-83EB-CBB29C5C3A20}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4D9F4D8E-A0C4-549F-83EB-CBB29C5C3A20}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4D9F4D8E-A0C4-549F-83EB-CBB29C5C3A20}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A13EC189-81FF-5560-A908-E70AE356BC53}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A13EC189-81FF-5560-A908-E70AE356BC53}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A13EC189-81FF-5560-A908-E70AE356BC53}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A13EC189-81FF-5560-A908-E70AE356BC53}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CA78CF70-A967-59D3-9C48-7E5BC5A236E0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CA78CF70-A967-59D3-9C48-7E5BC5A236E0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CA78CF70-A967-59D3-9C48-7E5BC5A236E0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CA78CF70-A967-59D3-9C48-7E5BC5A236E0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6477EAB8-E958-5C7C-988E-E4187E7157FB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6477EAB8-E958-5C7C-988E-E4187E7157FB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6477EAB8-E958-5C7C-988E-E4187E7157FB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6477EAB8-E958-5C7C-988E-E4187E7157FB}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
