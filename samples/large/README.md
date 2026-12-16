@@ -32,3 +32,13 @@ exercise the intermediate merge step.
   Another 240 records per side have an empty ID or currency and remain unmatched.
 - Transfers include Greek text, accents, embedded quotes, commas and multiline
   memos. Count CSV records rather than physical lines.
+
+## Automated checks
+
+The regular test suite and CI include these checks. To run just the large
+sample from the repository root, use `dotnet test -c Release --filter Category=Large`.
+For a faster local run, use `dotnet test -c Release --filter 'Category!=Large'`.
+
+The tests compare all 15 CSV reports byte for byte with one and four workers,
+check the summaries against the table above, verify duplicate payment order
+across merge passes and check that temporary work directories are removed.
