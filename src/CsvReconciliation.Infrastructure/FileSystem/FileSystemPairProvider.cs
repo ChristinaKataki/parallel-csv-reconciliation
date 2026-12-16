@@ -15,6 +15,24 @@ public sealed class FileSystemPairProvider(IRunLog log) : IFilePairProvider
         if (a.Count != 5 || b.Count != 5)
             log.Warn($"expected five CSVs per folder; found A={a.Count} B={b.Count}; continuing with discovered files");
 
+        var pairs = PairFiles(a, b, mode);
+        // Check before workers start writing. Two different pairs can produce the
+        // same folder if a filename already contains the "__vs__" separator.
+        var folders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "reconcile.log", "global-summary.json", "global-summary.json.tmp", "report.html"
+        };
+        foreach (var pair in pairs)
+        {
+            var folder = FileReportWriter.FolderFor(pair.Name);
+            if (folder.Length == 0 || folder.EndsWith('.') || folder.EndsWith(' ') || !folders.Add(folder))
+                throw new InvalidDataException($"Invalid or conflicting report folder '{folder}'. Rename the input CSV files.");
+        }
+        return pairs;
+    }
+
+    private static FilePair[] PairFiles(Dictionary<string, string> a, Dictionary<string, string> b, PairingMode mode)
+    {
         // Mode "all": every A file against every B file. Orders.csv x Invoices.csv is named "Orders__vs__Invoices.csv",
         // and that name is also used for its output folder.
         if (mode == PairingMode.All)

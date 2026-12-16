@@ -218,6 +218,35 @@ public sealed class EndToEndTests : IDisposable
         Assert.False(Directory.Exists(output));
     }
 
+    [Theory]
+    [InlineData("report.html.csv")]
+    [InlineData("global-summary.json.csv")]
+    [InlineData("reconcile.log.csv")]
+    [InlineData("...csv")]
+    public void InvalidReportFoldersAreRejectedBeforeWriting(string file)
+    {
+        var (a, b, config, output) = Prepare("""{"matchingFields":["Id"]}""");
+        File.WriteAllText(Path.Combine(a, file), "Id\n1");
+        Assert.Equal(1, Run(a, b, config, output));
+        Assert.Contains("conflicting report folder", File.ReadAllText(Path.Combine(output, "reconcile.log")));
+        Assert.Empty(Directory.GetDirectories(output));
+        Assert.False(File.Exists(Path.Combine(root, "reconcile-summary.json")));
+    }
+
+    [Fact]
+    public void AllPairsRejectsDuplicateReportFoldersBeforeProcessing()
+    {
+        var (a, b, config, output) = Prepare("""{"matchingFields":["Id"]}""");
+        foreach (var name in new[] { "x.csv", "x__vs__y.csv" })
+            File.WriteAllText(Path.Combine(a, name), "Id\n1");
+        foreach (var name in new[] { "y__vs__z.csv", "z.csv" })
+            File.WriteAllText(Path.Combine(b, name), "Id\n1");
+
+        Assert.Equal(1, Run(a, b, config, output, "--pairing", "all"));
+        Assert.Contains("x__vs__y__vs__z", File.ReadAllText(Path.Combine(output, "reconcile.log")));
+        Assert.Empty(Directory.GetDirectories(output));
+    }
+
     // Reads the log in order and counts how many START entries have no END yet. That number is the number of jobs
     // running at the same time; it must never be above the configured thread count.
     private static void AssertWorkerBudget(string log, int threads)

@@ -81,7 +81,7 @@ public sealed class MatchingTests
         var a = new[] { Row(1, "A"), Row(2, "a"), Row(3, "X"), Row(4, null) };
         var b = new[] { Row(1, "a"), Row(2, "B"), Row(3, null) };
         var matches = SortedReconciler.Reconcile(a, b, order).ToArray();
-        var matched = Assert.Single(matches.Where(x => x.Kind == MatchKind.Matched));
+        var matched = Assert.Single(matches, x => x.Kind == MatchKind.Matched);
         Assert.Equal(1L, matched.A!.Sequence);
         Assert.Equal(3, matches.Count(x => x.Kind == MatchKind.OnlyA));
         Assert.Equal(2, matches.Count(x => x.Kind == MatchKind.OnlyB));

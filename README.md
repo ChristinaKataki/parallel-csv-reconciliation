@@ -506,8 +506,10 @@ Known limitations:
 - The merge inside one pair runs on a single worker, and so does reading one file. One huge pair therefore does not
   speed up in phases 1 and 3, only in the sort phase. The grouping step `Compact` also runs its groups one after another.
 - Temporary disk usage can be several times the size of the input.
-- There is no hard limit on bytes of memory, and no guaranteed speed-up. Memory is bounded by `--chunk-size`
-  and `--threads`, but the real size depends on how wide the rows are.
+- Each worker reads or sorts up to `--chunk-size` rows at once. Memory also depends on row width,
+  merge buffers and the list of temporary filenames, which grows with the number of chunks.
+- Each pair needs a unique output folder. Rename inputs if a folder conflicts with a report file
+  (for example `report.html.csv`) or another pair in all-against-all mode.
 - Only filename pairing and all-against-all pairing exist; there is no custom pairing list.
 - Input is read as UTF-8 (a byte-order mark is detected). Output CSVs use the same delimiter as the input.
 
