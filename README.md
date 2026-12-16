@@ -1,15 +1,30 @@
 # CSV Reconciliation Tool
 
-A multithreaded .NET 10 command-line tool that compares CSV files in two folders and tells you, record by record,
-what exists in both, what exists only in folder A, and what exists only in folder B.
+Compare two folders of CSV files using one or two key columns. The tool writes matched and unmatched rows for each file pair, plus a summary of the whole run.
 
-You tell it **which column(s) identify a record** in a small JSON file. It does the rest: pairing the files, reading
-them without loading them into memory, using several CPU cores, and writing a complete set of reports.
+## Quick start
+
+**1. Open a terminal** in the repository root, the folder containing `CsvReconciliation.sln`.
+Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) if needed. Check that `dotnet --version` shows `10.x`.
+
+**2. Run the included sample.** Copy this single line into PowerShell, Command Prompt or Bash. The first run downloads dependencies and builds the application automatically.
+
+```sh
+dotnet run --project src/CsvReconciliation.Cli -c Release -- --folder-a samples/FolderA --folder-b samples/FolderB --config samples/config/single-field.json --threads 4
+```
+
+**3. Check the results.** Expect **9 matches, 5 rows only in A and 6 only in B**.
+Find the folder printed after `Output:` in the terminal and open `report.html` in your browser.
+For a row-by-row comparison, open `Invoices/matched.csv` in the same folder.
+
+Each run creates a fresh `reconcile-*` folder. To choose a location, append `--output artifacts/demo` to the command. That folder must not already exist.
+
+[Try the complex and large samples](#more-data-to-try) · [Run the tests](#9-tests) · [Use your own files](#3-command-line)
 
 **Contents**
 
 1. [What it does (with a worked example)](#1-what-it-does)
-2. [Quick start](#2-quick-start)
+2. [Sample results and more datasets](#2-sample-results-and-more-datasets)
 3. [Command line](#3-command-line)
 4. [The matching rule (JSON)](#4-the-matching-rule-json)
 5. [Output files](#5-output-files)
@@ -77,31 +92,9 @@ Notice that both `INV-002` rows in A cannot pair with the single `inv-002` in B.
 
 ---
 
-## 2. Quick start
+## 2. Sample results and more datasets
 
-Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). Check with `dotnet --version`.
-
-Run these from the folder that contains `CsvReconciliation.sln`:
-
-```sh
-# Build (the first build downloads the NuGet packages: CsvHelper and the test libraries)
-dotnet build CsvReconciliation.sln -c Release
-
-# Run all unit and integration tests
-dotnet test CsvReconciliation.sln -c Release
-
-# Run the tool on the sample data
-dotnet run --project src/CsvReconciliation.Cli -c Release -- \
-  --folder-a samples/FolderA --folder-b samples/FolderB \
-  --config samples/config/single-field.json \
-  --output artifacts/demo --threads 4
-```
-
-On Windows PowerShell put the whole command on one line (remove the `\` line breaks).
-
-`--output` must be a **new** folder, so an earlier run is never overwritten. Use a new name for each run.
-
-The console shows a short result. For the sample data it is:
+The [quick start](#quick-start) compares five file pairs using `InvoiceId`.
 
 | File | Rows in A | Rows in B | Matched | Only A | Only B |
 |---|---:|---:|---:|---:|---:|
@@ -116,15 +109,24 @@ These numbers (and every expected output file) are stored in `samples/expected/`
 output against them. The sample files cover: duplicate keys, case and whitespace differences, different column order and
 schemas, a header-only file, quoted commas, escaped quotes and multi-line values.
 
-Then open `artifacts/demo/report.html` in a browser for a visual overview.
-
 ### More data to try
 
-- [Large ledger sample](samples/large/README.md) includes 120,000 records across ten ready-to-run CSVs, a composite rule and expected counts.
+Run either command from the repository root. Both use the same output layout as the quick start.
 
-- **`samples/complex/`**: a second, messier set of five files per folder (blank keys, malformed rows, different headers,
-  missing files, a header-only file, Greek text...). Its README explains each case and lists the expected result, which
-  was worked out by hand. Run it with `samples/config/id-field.json`.
+**[Complex sample](samples/complex/README.md)** tests missing files, malformed rows, blank keys and different headers. Expect 8 matches, 8 rows only in A and 7 only in B.
+
+```sh
+dotnet run --project src/CsvReconciliation.Cli -c Release -- --folder-a samples/complex/FolderA --folder-b samples/complex/FolderB --config samples/config/id-field.json --threads 4 --chunk-size 2
+```
+
+**[Large sample](samples/large/README.md)** compares 120,000 records by `Id` and `Currency`. Expect 52,720 matches, 7,160 unmatched rows per side and 240 skipped rows in total.
+
+```sh
+dotnet run --project src/CsvReconciliation.Cli -c Release -- --folder-a samples/large/FolderA --folder-b samples/large/FolderB --config samples/large/rule.json --threads 4 --chunk-size 500
+```
+
+### Generate additional data
+
 - **`scripts/generate-large.ps1`**: generates five large file pairs (default 100,000 rows per file, scrambled order, with
   case and space differences on side B). The expected counts are known in advance and the script prints them, so you can
   check the tool's result:
@@ -477,9 +479,13 @@ without a framework).
 
 ## 9. Tests
 
+To build the whole solution separately, run `dotnet build -c Release`. The test command also builds it automatically.
+
 ```sh
 dotnet test CsvReconciliation.sln -c Release
 ```
+
+Append `--filter Category=Large` to run only the large sample tests or `--filter "Category!=Large"` to skip them.
 
 | Area | Where | What is checked |
 |---|---|---|
