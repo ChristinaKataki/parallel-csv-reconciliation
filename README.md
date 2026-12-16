@@ -119,11 +119,36 @@ Run either command from the repository root. Both use the same output layout as 
 dotnet run --project src/CsvReconciliation.Cli -c Release -- --folder-a samples/complex/FolderA --folder-b samples/complex/FolderB --config samples/config/id-field.json --threads 4 --chunk-size 2
 ```
 
+### Composite key example
+
 **[Large sample](samples/large/README.md)** compares 120,000 records by `Id` and `Currency`. Expect 52,720 matches, 7,160 unmatched rows per side and 240 skipped rows in total.
 
 ```sh
 dotnet run --project src/CsvReconciliation.Cli -c Release -- --folder-a samples/large/FolderA --folder-b samples/large/FolderB --config samples/large/rule.json --threads 4 --chunk-size 500
 ```
+
+The [rule](samples/large/rule.json) uses `"matchingFields": ["Id", "Currency"]`.
+Both fields must agree after trimming spaces and ignoring case.
+
+Open the output folder printed by the command above. Look for `REF-00000` in the
+three CSVs under `Refunds/`. The ID appears three times on each side.
+
+| Currency | Folder A | Folder B | Where the row goes |
+|---|---|---|---|
+| GBP | 6.26 | 6.26 | `matched.csv` |
+| USD | 3.13 | 3.13 | `matched.csv` |
+| EUR | 0.00 | absent | `only-in-folderA.csv` |
+| CHF | absent | 0.01 | `only-in-folderB.csv` |
+
+**Try the same data with just the ID.** In the command above, replace
+`samples/large/rule.json` with `samples/config/id-field.json`. Duplicate IDs now
+pair in file order, so the first EUR row pairs with the CHF row. Amounts play
+no role in either rule.
+
+| Rule for Refunds.csv | Matched | Only A | Only B |
+|---|---:|---:|---:|
+| Id | 12,000 | 0 | 0 |
+| Id + Currency | 11,000 | 1,000 | 1,000 |
 
 ### Compare worker counts
 
@@ -184,8 +209,8 @@ Unknown, duplicated or valueless options stop the run with a clear message (exit
 ### Examples
 
 ```sh
-# Composite key: FirstName + LastName
-dotnet run --project src/CsvReconciliation.Cli -c Release -- --folder-a ./a --folder-b ./b --config samples/config/composite-field.json
+# Composite key using the included ledger sample
+dotnet run --project src/CsvReconciliation.Cli -c Release -- --folder-a samples/large/FolderA --folder-b samples/large/FolderB --config samples/large/rule.json --threads 4 --chunk-size 500
 
 # Semicolon-separated files without a header row, 2 workers
 dotnet run --project src/CsvReconciliation.Cli -c Release -- --folder-a ./a --folder-b ./b --config samples/config/headerless.json --delimiter ";" --no-header --threads 2
