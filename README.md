@@ -417,9 +417,9 @@ pieces on disk, so it also works for files bigger than memory (an "external merg
 
 ### Thread safety
 
-- Each worker writes only to its own slot in an array or to its own pair's output files, so no locks are needed there.
-- The few shared things are protected: the list of failed pairs is a `ConcurrentDictionary`, time counters use
-  `Interlocked`, and the log writes inside a `lock`.
+- Each file pair keeps its two inputs, processing time and result together in `PairWork`.
+- One worker reads each input. Sort workers update separate chunks, then one worker writes each pair's reports.
+- Workers use `Interlocked` to add time and keep the first error for a pair. The log serializes writes with a lock.
 - The global summary is added up only after all workers have finished.
 
 ### Temporary files
