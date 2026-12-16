@@ -1,0 +1,5 @@
+{
+  "matchingFields": ["Id", "Currency"],
+  "caseSensitive": false,
+  "trim": true
+}

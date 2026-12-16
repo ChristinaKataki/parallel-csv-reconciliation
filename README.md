@@ -120,6 +120,8 @@ Then open `artifacts/demo/report.html` in a browser for a visual overview.
 
 ### More data to try
 
+- [Large ledger sample](samples/large/README.md) includes 120,000 records across ten ready-to-run CSVs, a composite rule and expected counts.
+
 - **`samples/complex/`**: a second, messier set of five files per folder (blank keys, malformed rows, different headers,
   missing files, a header-only file, Greek text...). Its README explains each case and lists the expected result, which
   was worked out by hand. Run it with `samples/config/id-field.json`.
