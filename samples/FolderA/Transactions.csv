@@ -1,0 +1,6 @@
+InvoiceId,Description,Ledger
+ TX-003 ,"Transfer, domestic",main
+TX-001,"Refund ""approved""",main
+TX-004,Legacy,archive
+TX-002,"Line one
+Line two",main

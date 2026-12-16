@@ -1,0 +1,3 @@
+A.InvoiceId,A.PaymentId,A.Amount,B.InvoiceId,B.PaymentId,B.Amount
+P-001,PAY-01,50,P-001,PAY-11,50
+P-002,PAY-02,70,P-002,PAY-12,70

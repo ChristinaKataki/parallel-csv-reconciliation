@@ -1,0 +1,6 @@
+Description,InvoiceId,Source
+Imported,tx-001,gateway
+"Transfer, domestic",tx-003,gateway
+"Line one
+Line two",TX-002,gateway
+New,TX-005,gateway

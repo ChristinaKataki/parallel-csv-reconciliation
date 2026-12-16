@@ -1,0 +1,8 @@
+{
+  "matchingFields": [
+    "Column1",
+    "Column2"
+  ],
+  "caseSensitive": false,
+  "trim": true
+}

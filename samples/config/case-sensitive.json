@@ -1,0 +1,7 @@
+{
+  "matchingFields": [
+    "InvoiceId"
+  ],
+  "caseSensitive": true,
+  "trim": false
+}

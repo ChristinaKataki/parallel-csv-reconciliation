@@ -1,0 +1,4 @@
+PaymentId,InvoiceId,Amount
+PAY-11,P-001,50
+PAY-12,P-002,70
+PAY-13,P-003,90

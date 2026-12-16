@@ -1,0 +1,4 @@
+InvoiceId,Reason
+R-003,Duplicate
+R-001,Cancelled
+R-002,Overpayment

@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+TestResults/
+reconcile-*/
+artifacts/
+*.user
+*.suo
+__pycache__/

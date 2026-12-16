@@ -1,0 +1,2 @@
+A.InvoiceId,A.Reason,B.InvoiceId,B.Reason
+R-002,Overpayment,R-002,Overpayment

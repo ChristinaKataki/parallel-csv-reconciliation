@@ -1,0 +1,6 @@
+A.InvoiceId,A.Description,A.Ledger,A.Source,B.InvoiceId,B.Description,B.Ledger,B.Source
+TX-001,"Refund ""approved""",main,,tx-001,Imported,,gateway
+TX-002,"Line one
+Line two",main,,TX-002,"Line one
+Line two",,gateway
+ TX-003 ,"Transfer, domestic",main,,tx-003,"Transfer, domestic",,gateway
